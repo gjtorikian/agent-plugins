@@ -26,6 +26,14 @@
   :root { --paper: #000000; --ink: #ffffff; --muted: #a3a3a3; --tint: #141414; }
 }
 
+/* The callout uses the opposite theme: the dark values on a light page and
+   the light values on a dark page. Keep these two sets equal to the sets above. */
+.block { --paper: #000000; --ink: #ffffff; --muted: #a3a3a3; --tint: #141414; }
+
+@media (prefers-color-scheme: dark) {
+  .block { --paper: #ffffff; --ink: #000000; --muted: #5c5c5c; --tint: #f2f2f2; }
+}
+
 /* ---------------------------------------------------------------
    2. base + type
    Swiss grotesk at poster scale on a single measure.
@@ -113,10 +121,12 @@ strong { font-weight: 800; }
   margin: 0 0 1.4rem;
 }
 
-/* The one permitted black callout. At most one per page. */
+/* The one permitted black callout. At most one per page.
+   The tokens have the opposite values here (see section 1). Thus --paper is
+   the callout background, and each element in the callout keeps its contrast. */
 .block {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
   padding: 1rem 1.1rem;
   margin: 1.4rem 0;
 }
